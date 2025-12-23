@@ -1,0 +1,159 @@
+/* ===================== ROOT COLORS ===================== */
+:root {
+    --bedroom: #dbeafe;
+    --kitchen: #dcfce7;
+    --washroom: #fee2e2;
+    --hall: #fef9c3;
+    --storage: #ede9fe;
+    --border: #cbd5e1;
+}
+
+/* ===================== GLOBAL ===================== */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* ===================== HEADER ===================== */
+header {
+    background: #1e40af;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* ===================== MAIN ===================== */
+main {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ===================== FORM CARD ===================== */
+.form-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+/* ===================== BUTTONS ===================== */
+.buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.generate {
+    background: #2563eb;
+    color: white;
+}
+
+.reset {
+    background: #e5e7eb;
+}
+
+/* ===================== RESULTS ===================== */
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* ===================== PLAN CARD ===================== */
+.plan-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.plan-card:hover {
+    transform: scale(1.02);
+}
+
+/* ===================== FLOOR PLAN ===================== */
+.floor-plan {
+    display: grid;
+    gap: 5px;
+    height: 250px;
+    margin-top: 10px;
+}
+
+/* ===================== ROOMS ===================== */
+.room {
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    text-align: center;
+    padding: 5px;
+}
+
+.bedroom { background: var(--bedroom); }
+.kitchen { background: var(--kitchen); }
+.washroom { background: var(--washroom); }
+.hall { background: var(--hall); }
+.storage { background: var(--storage); }
+
+/* ===================== LEGEND ===================== */
+.legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.color-box {
+    width: 15px;
+    height: 15px;
+    border: 1px solid #ccc;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+    .floor-plan {
+        height: 200px;
+    }
+}
