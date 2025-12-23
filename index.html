@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Plan & Interior Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===================== CSS ===================== -->
+    <style>
+        :root {
+            --bedroom: #dbeafe;
+            --kitchen: #dcfce7;
+            --washroom: #fee2e2;
+            --hall: #fef9c3;
+            --storage: #ede9fe;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e40af;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* ---------------- Form Section ---------------- */
+        .form-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .buttons {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .generate {
+            background: #2563eb;
+            color: white;
+        }
+
+        .reset {
+            background: #e5e7eb;
+        }
+
+        /* ---------------- Results ---------------- */
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .plan-card:hover {
+            transform: scale(1.02);
+        }
+
+        .floor-plan {
+            display: grid;
+            gap: 5px;
+            height: 250px;
+            margin-top: 10px;
+        }
+
+        .room {
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .bedroom { background: var(--bedroom); }
+        .kitchen { background: var(--kitchen); }
+        .washroom { background: var(--washroom); }
+        .hall { background: var(--hall); }
+        .storage { background: var(--storage); }
+
+        /* ---------------- Legend ---------------- */
+        .legend {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+        }
+
+        .color-box {
+            width: 15px;
+            height: 15px;
+            border: 1px solid #ccc;
+        }
+
+        @media (max-width: 600px) {
+            .floor-plan {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏠 House Plan & Interior Design Generator</h1>
+    <p>CSE Mini Project – Frontend Only</p>
+</header>
+
+<main>
+
+    <!-- ===================== FORM ===================== -->
+    <div class="form-card">
+        <h2>Enter House Details</h2>
+
+        <div class="form-grid">
+            <div>
+                <label>Total Area (sq ft)</label>
+                <input type="number" id="area" min="1" required>
+            </div>
+            <div>
+                <label>Bedrooms</label>
+                <input type="number" id="bedrooms" min="0" value="1">
+            </div>
+            <div>
+                <label>Washrooms</label>
+                <input type="number" id="washrooms" min="0" value="1">
+            </div>
+            <div>
+                <label>Kitchen</label>
+                <input type="number" id="kitchen" min="0" value="1">
+            </div>
+            <div>
+                <label>Hall</label>
+                <input type="number" id="hall" min="0" value="1">
+            </div>
+            <div>
+                <label>Storage</label>
+                <input type="number" id="storage" min="0" value="0">
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="generate" onclick="generatePlans()">Generate Plan</button>
+            <button class="reset" onclick="resetForm()">Reset</button>
+        </div>
+    </div>
+
+    <!-- ===================== LEGEND ===================== -->
+    <div class="legend">
+        <span><div class="color-box bedroom"></div> Bedroom</span>
+        <span><div class="color-box kitchen"></div> Kitchen</span>
+        <span><div class="color-box washroom"></div> Washroom</span>
+        <span><div class="color-box hall"></div> Hall</span>
+        <span><div class="color-box storage"></div> Storage</span>
+    </div>
+
+    <!-- ===================== RESULTS ===================== -->
+    <div class="results" id="results"></div>
+
+</main>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+function resetForm() {
+    document.querySelectorAll("input").forEach(i => i.value = "");
+    document.getElementById("results").innerHTML = "";
+}
+
+function generatePlans() {
+    const area = parseInt(document.getElementById("area").value);
+    if (!area || area <= 0) {
+        alert("Please enter a valid total area");
+        return;
+    }
+
+    const rooms = {
+        Bedroom: parseInt(bedrooms.value),
+        Washroom: parseInt(washrooms.value),
+        Kitchen: parseInt(kitchen.value),
+        Hall: parseInt(hall.value),
+        Storage: parseInt(storage.value)
+    };
+
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    for (let i = 1; i <= 3; i++) {
+        results.appendChild(createPlan(area, rooms, i));
+    }
+}
+
+function createPlan(area, rooms, index) {
+    const card = document.createElement("div");
+    card.className = "plan-card";
+
+    card.innerHTML = <h3>Layout Option ${index}</h3>;
+
+    const grid = document.createElement("div");
+    grid.className = "floor-plan";
+
+    // Different orientation per layout
+    const layouts = [
+        "repeat(2, 1fr)",
+        "repeat(3, 1fr)",
+        "2fr 1fr"
+    ];
+    grid.style.gridTemplateColumns = layouts[index - 1];
+
+    let totalRooms = Object.values(rooms).reduce((a,b)=>a+b,0);
+    let avgSize = Math.floor(area / Math.max(totalRooms,1));
+
+    for (let room in rooms) {
+        for (let i = 0; i < rooms[room]; i++) {
+            const div = document.createElement("div");
+            div.className = room ${room.toLowerCase()};
+            div.innerHTML = `
+                <strong>${room}</strong><br>
+                ~${avgSize} sq ft
+            `;
+            grid.appendChild(div);
+        }
+    }
+
+    card.appendChild(grid);
+    return card;
+}
+</script>
+
+</body>
+</html>
